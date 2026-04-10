@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Nudge — The Data Trigger Inversion Playbook</title>
+    <meta name="description" content="An interactive exploration of how health apps can accidentally sabotage your goals — and how to invert those same data triggers into powerful Smart Nudges for better health.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">SmartNudge</span>
+            </a>
+            <div class="nav-links">
+                <a href="#scenarios" class="nav-link">Scenarios</a>
+                <a href="#matrix" class="nav-link">Matrix</a>
+                <a href="#guardrails" class="nav-link">Guardrails</a>
+                <a href="#laws" class="nav-link">Three Laws</a>
+            </div>
+            <div class="nav-toggle-wrapper">
+                <button id="global-toggle" class="global-toggle" aria-label="Toggle view mode">
+                    <span class="toggle-label toggle-label--descent">Descent</span>
+                    <span class="toggle-track">
+                        <span class="toggle-thumb"></span>
+                    </span>
+                    <span class="toggle-label toggle-label--lift">Lift</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">THE DATA TRIGGER INVERSION PLAYBOOK</div>
+            <h1 class="hero-title">
+                Same Data.<br>
+                <span class="hero-gradient-text">Opposite Outcome.</span>
+            </h1>
+            <p class="hero-subtitle">
+                Every piece of data a health app collects is a double-edged sword. 
+                Explore how <strong>location</strong>, <strong>stress</strong>, and <strong>behavior</strong> signals 
+                can accidentally push you toward junk food — or be <em>inverted</em> into powerful nudges for health.
+            </p>
+            <div class="hero-cta">
+                <a href="#scenarios" class="btn btn-primary">Explore Scenarios</a>
+                <a href="#matrix" class="btn btn-ghost">View Matrix</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="10">0</span>
+                    <span class="stat-label">Scenarios</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="12">0</span>
+                    <span class="stat-label">Data Triggers</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="5">0</span>
+                    <span class="stat-label">Guardrails</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="duality-display">
+                <div class="duality-side duality-descent">
+                    <div class="duality-icon">🍩</div>
+                    <div class="duality-label">The Descent</div>
+                    <div class="duality-desc">Junk food nudge</div>
+                </div>
+                <div class="duality-divider">
+                    <div class="duality-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 16L12 21L17 16M7 8L12 3L17 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="duality-divider-text">SAME DATA</span>
+                    <div class="duality-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 16L12 21L17 16M7 8L12 3L17 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="duality-side duality-lift">
+                    <div class="duality-icon">🥗</div>
+                    <div class="duality-label">The Lift</div>
+                    <div class="duality-desc">Smart nudge</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Scenarios Section -->
+    <section id="scenarios" class="section">
+        <div class="section-header">
+            <span class="section-tag">INTERACTIVE SCENARIOS</span>
+            <h2 class="section-title">The Descent vs. The Lift</h2>
+            <p class="section-desc">Click any card to flip between the <span class="text-danger">worst case</span> and the <span class="text-success">smart nudge</span>. Same data triggers, opposite outcomes.</p>
+        </div>
+
+        <div class="scenarios-grid" id="scenarios-grid">
+            <!-- Cards injected by JS -->
+        </div>
+    </section>
+
+    <!-- Inversion Matrix Section -->
+    <section id="matrix" class="section section-alt">
+        <div class="section-header">
+            <span class="section-tag">INVERSION FRAMEWORK</span>
+            <h2 class="section-title">The Data Trigger Inversion Matrix</h2>
+            <p class="section-desc">A master reference for flipping every behavioral signal from sabotage to support.</p>
+        </div>
+        <div class="matrix-container">
+            <div class="matrix-table-wrapper">
+                <table class="matrix-table" id="matrix-table">
+                    <thead>
+                        <tr>
+                            <th>Data Trigger</th>
+                            <th class="col-danger">Worst-Case Reading</th>
+                            <th class="col-success">Smart Nudge Reading</th>
+                            <th>Inversion Verb</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matrix-body">
+                        <!-- Injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guardrails Section -->
+    <section id="guardrails" class="section">
+        <div class="section-header">
+            <span class="section-tag">ETHICAL FRAMEWORK</span>
+            <h2 class="section-title">The Five Guardrails</h2>
+            <p class="section-desc">Hard constraints architected into the system to ensure the app <strong>never</strong> becomes "The Descent."</p>
+        </div>
+        <div class="guardrails-grid" id="guardrails-grid">
+            <!-- Injected by JS -->
+        </div>
+        <div class="guardrail-callout">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-content">
+                <h4>Critical Design Principle</h4>
+                <p>If the system cannot determine whether a nudge is "Descent" or "Lift" with >90% confidence, it should <strong>stay silent</strong>. A missed nudge is infinitely better than a harmful one.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Laws Section -->
+    <section id="laws" class="section section-alt">
+        <div class="section-header">
+            <span class="section-tag">CORE PHILOSOPHY</span>
+            <h2 class="section-title">The Three Laws of Smart Nudging</h2>
+        </div>
+        <div class="laws-grid" id="laws-grid">
+            <!-- Injected by JS -->
+        </div>
+        <div class="litmus-test">
+            <div class="litmus-inner">
+                <div class="litmus-icon">🧪</div>
+                <h3>The Litmus Test</h3>
+                <p>Before sending any nudge, ask:</p>
+                <blockquote>"Would I be comfortable if the user saw the raw data signals that generated this message?"</blockquote>
+                <p class="litmus-answer">If the answer is <strong>no</strong>, kill the nudge.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Phone Mockup Section -->
+    <section id="demo" class="section">
+        <div class="section-header">
+            <span class="section-tag">LIVE PREVIEW</span>
+            <h2 class="section-title">See the Nudge in Action</h2>
+            <p class="section-desc">Toggle between the toxic notification and the smart alternative.</p>
+        </div>
+        <div class="phone-demo">
+            <div class="phone-frame">
+                <div class="phone-notch"></div>
+                <div class="phone-screen" id="phone-screen">
+                    <div class="phone-statusbar">
+                        <span>9:41</span>
+                        <div class="phone-statusbar-icons">
+                            <span>📶</span><span>🔋</span>
+                        </div>
+                    </div>
+                    <div class="phone-notification" id="phone-notification">
+                        <div class="notif-header">
+                            <div class="notif-app-icon" id="notif-icon">🍩</div>
+                            <div class="notif-app-info">
+                                <span class="notif-app-name" id="notif-app-name">HealthTrack</span>
+                                <span class="notif-time">now</span>
+                            </div>
+                        </div>
+                        <div class="notif-body">
+                            <p class="notif-title" id="notif-title">You've had a long day.</p>
+                            <p class="notif-text" id="notif-text">Cinnabon is just around the corner, and we found a coupon in your email. Go ahead, you've earned a treat!</p>
+                        </div>
+                        <div class="notif-actions">
+                            <button class="notif-btn" id="notif-btn-main">Order Now</button>
+                            <button class="notif-btn notif-btn-secondary">Dismiss</button>
+                        </div>
+                    </div>
+                    <div class="phone-triggers" id="phone-triggers">
+                        <h4>Active Data Signals</h4>
+                        <div class="trigger-pills" id="trigger-pills">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="phone-controls">
+                <div class="scenario-selector">
+                    <label for="scenario-select">Scenario:</label>
+                    <select id="scenario-select"></select>
+                </div>
+                <button class="btn btn-flip" id="demo-flip-btn">
+                    <span class="flip-icon">🔄</span>
+                    Flip to Smart Nudge
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p class="footer-text">Smart Nudge — The Data Trigger Inversion Playbook</p>
+            <p class="footer-sub">An interactive exploration of ethical AI in health technology.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
